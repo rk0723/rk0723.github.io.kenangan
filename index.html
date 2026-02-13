@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kenangan Kita</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SLIDE 0 : BRANKAS -->
+<section class="slide active">
+  <div class="vault-container">
+    <div class="vault-panel">
+      <h1>🔐BRANKAS RAHASIA💕</h1>
+      <small id="status">STATUS: TERKUNCI</small>
+
+      <div id="display">______</div>
+
+      <div class="keypad">
+        <button onclick="press(1)">1</button>
+        <button onclick="press(2)">2</button>
+        <button onclick="press(3)">3</button>
+        <button onclick="press(4)">4</button>
+        <button onclick="press(5)">5</button>
+        <button onclick="press(6)">6</button>
+        <button onclick="press(7)">7</button>
+        <button onclick="press(8)">8</button>
+        <button onclick="press(9)">9</button>
+
+        <button class="reset" onclick="resetPin()">RESET</button>
+        <button onclick="press(0)">0</button>
+        <button class="ok" onclick="checkPin()">OK</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SLIDE 1 -->
+<section class="slide">
+  <div class="welcome-box">
+    <h1 class="fade-in">💖 Selamat Datang 💖</h1>
+    <p class="fade-in delay">Kamu berhasil membuka kenangan kita.</p>
+
+    <button class="btn-love">Klik Aku 💌</button>
+
+    <p id="loveMessage" class="loveMessage">
+  Aku senang kamu ada di hidupku 🤍
+   </p>
+
+    <button onclick="goNext()">Lanjut ➜</button>
+  </div>
+</section>
+
+
+<!-- SLIDE 2 -->
+<section class="slide">
+  <div class="about-box">
+    <h1 class="fade-in">✨ Tentang Kita</h1>
+
+    <p id="dynamicText">
+      Klik tombol di bawah ya 😊
+    </p>
+
+    <button onclick="changeText()">Klik Untuk Kenangan ✨</button>
+
+    <button onclick="goNext()">Lanjut ➜</button>
+  </div>
+</section>
+
+
+<!-- SLIDE 3 : ALBUM -->
+<section class="slide" id="album-slide"> 
+  <h1>📖 Album Kenangan</h1>
+
+  <div class="album">
+
+    <!-- PAGE 1 -->
+    <div class="page active">
+      <div class="memory left">
+        <div class="polaroid"><img src="IMG_20250209_115104.jpg"></div>
+        <p class="text" data-text="Hari itu sederhana, tapi aku bahagia bersamamu."></p>
+      </div>
+
+      <div class="memory right">
+        <p class="text" data-text="Tertawa bersamamu selalu terasa cukup."></p>
+        <div class="polaroid"><img src="IMG_20250215_192308.jpg"></div>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+      <div class="memory left">
+        <div class="polaroid"><img src="IMG_20260107_204207.jpg"></div>
+        <p class="text" data-text="Bukan tempatnya, tapi orangnya."></p>
+      </div>
+
+      <div class="memory right">
+        <p class="text" data-text="Kenangan ini akan selalu aku simpan."></p>
+        <div class="polaroid"><img src="IMG_20260204_101338.jpg"></div>
+      </div>
+    </div>
+    
+    <!-- PAGE 3 -->
+    <div class="page">
+      <div class="memory left">
+        <div class="polaroid"><img src="IMG_20250216_180555.jpg"></div>
+        <p class="text" data-text="Bukan tempatnya, tapi orangnya."></p>
+      </div>
+
+      <div class="memory right">
+        <p class="text" data-text="Kenangan ini akan selalu aku simpan."></p>
+        <div class="polaroid"><img src="IMG_20251203_180000.jpg"></div>
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="nav">
+    <button onclick="prevPage()">⬅</button>
+    <button onclick="nextPage()">➡</button>
+  </div>
+
+  <button onclick="goNext()">Lanjut</button>
+</section>
+<audio id="albumMusic" loop>
+  <source src="ssstik.io_1770129050362.mp3" type="audio/mp3">
+</audio>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+  <h1>🤍 Terima Kasih</h1>
+  <p>Karena sudah jadi bagian terindah hidupku.</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

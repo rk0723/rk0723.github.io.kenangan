@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#ff9a9e,#fad0c4);
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  overflow:hidden;
+}
+
+/* ================= SLIDE TRANSITION ================= */
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+  transform:translateX(100%);
+  opacity:0;
+  transition:all .6s ease;
+}
+
+.slide.active{
+  transform:translateX(0);
+  opacity:1;
+  z-index:2;
+  animation:slideIn 0.8s ease;
+}
+
+.slide.prev{
+  transform:translateX(-100%);
+  opacity:0;
+}
+
+@keyframes slideIn{
+  from{
+    transform:translateX(50px);
+    opacity:0;
+  }
+  to{
+    transform:translateX(0);
+    opacity:1;
+  }
+}
+/* ================= BUTTON ================= */
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff5fa2,#ff8fd3);
+  color:white;
+  font-size:1em;
+  cursor:pointer;
+  transition:.3s;
+  margin:8px;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* ================= FLOATING HEART EFFECT ================= */
+
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:floatUp 1.5s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:translateY(-120px) scale(1.5);
+  }
+}
+
+/* ================= VAULT ================= */
+
+.vault-container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at top,#0d1b2a,#02040a);
+}
+
+.vault-panel{
+  width:300px;
+  padding:25px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#0f2a3d,#09141f);
+  box-shadow:
+    0 0 25px rgba(0,255,255,.25),
+    inset 0 0 15px rgba(255,255,255,.05);
+  text-align:center;
+  color:#9ff;
+  font-family:monospace;
+}
+
+#display{
+  margin:15px auto;
+  padding:10px;
+  width:180px;
+  background:#02080f;
+  border-radius:8px;
+  letter-spacing:6px;
+  font-size:1.1em;
+  color:#0ff;
+}
+
+/* ================= ALBUM ================= */
+
+.album{
+  background:#fff7ef;
+  border-radius:20px;
+  width:90%;
+  max-width:380px;
+  padding:20px;
+}
+
+.page{display:none;}
+.page.active{display:block;}
+
+.memory{
+  display:flex;
+  gap:14px;
+  margin-bottom:25px;
+}
+
+.memory.right{
+  flex-direction:row-reverse;
+}
+
+.polaroid{
+  width:140px;
+  background:white;
+  padding:8px 8px 18px;
+  border-radius:6px;
+  box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+
+.polaroid img{
+  width:100%;
+  height:115px;
+  object-fit:cover;
+  border-radius:4px;
+}
+
+.text{
+  width:150px;
+  font-family:'Patrick Hand',cursive;
+  color:#444;
+}
+
+.nav{
+  display:flex;
+  gap:30px;
+}
+
+.message {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= SLIDE 1 MESSAGE ================= */
+
+.loveMessage{
+  opacity:0;
+  transform:translateY(15px);
+  transition:all .5s ease;
+  font-size:18px;
+  margin-top:15px;
+}
+
+.loveMessage.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ================= NEON GLOW SUPER ================= */
+
+.loveMessage{
+  opacity:0;
+  transform:translateY(15px);
+  transition:all .5s ease;
+  font-size:20px;
+  margin-top:18px;
+  font-weight:bold;
+  color:#ffffff;
+}
+
+.loveMessage.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== DARK NEON PINK ===== */
+
+.glow{
+  animation: darkNeonPink 1.5s infinite alternate;
+}
+
+@keyframes darkNeonPink{
+  from{
+    text-shadow:
+      0 0 3px #ff2a6d,
+      0 0 6px #ff2a6d,
+      0 0 12px #b30059,
+      0 0 20px #660033;
+  }
+  to{
+    text-shadow:
+      0 0 6px #ff2a6d,
+      0 0 12px #ff2a6d,
+      0 0 20px #b30059,
+      0 0 35px #660033;
+  }
+}
+
+
+/* ===== DARK NEON CYAN ===== */
+
+#dynamicText.glow2{
+  animation: darkNeonBlue 1.5s infinite alternate;
+}
+
+@keyframes darkNeonBlue{
+  from{
+    text-shadow:
+      0 0 3px #00bcd4,
+      0 0 6px #008c9e,
+      0 0 12px #004d59,
+      0 0 20px #002b33;
+  }
+  to{
+    text-shadow:
+      0 0 6px #00bcd4,
+      0 0 12px #008c9e,
+      0 0 20px #004d59,
+      0 0 35px #001a1f;
+  }
+}
+
+/* ===== EFEK BARU ===== */
+.fade-in{
+  opacity:0;
+  transform:translateY(20px) scale(0.95);
+  animation:fadeUp 1s ease forwards;
+}
+
+.delay{
+  animation-delay:.4s;
+}
+
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.btn-love{
+  animation:pulseBtn 2s infinite;
+}
+
+@keyframes pulseBtn{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.08); }
+  100%{ transform:scale(1); }
+}
+
+/* ===== LOVE LIGHT EFFECT ===== */
+
+.slide::before{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  background:radial-gradient(circle, rgba(255,105,180,0.4), transparent 70%);
+  filter:blur(80px);
+  top:20%;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:0;
+  animation:lightMove 6s ease-in-out infinite alternate;
+}
+
+@keyframes lightMove{
+  from{ transform:translateX(-60%) scale(1); }
+  to{ transform:translateX(-40%) scale(1.2); }
+}
+
+.slide > *{
+  position:relative;
+  z-index:2;
+}
+
